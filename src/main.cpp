@@ -2,25 +2,17 @@
 #include <string>
 #include "Collegue/Airplane.h"
 #include "Collegue/CommercialAirplane.h"
-#include "Mediator/AirportControlerTower.h"
-#include "Mediator/AirTrafficControlTower.h"
+#include "Mediator/ConcreteAirTrafficControlTower.h"
 
 // Main class
 int main() {
-    // Instantiate the Mediator (Airport Control Tower)
-    AirTrafficControlTower* controlTower = new AirportControlTower();
+    ConcreteAirTrafficControlTower* controlTower = new ConcreteAirTrafficControlTower();
 
-    // Instantiate Concrete Colleagues (Commercial Airplanes)
     Airplane* airplane1 = new CommercialAirplane(controlTower);
     Airplane* airplane2 = new CommercialAirplane(controlTower);
 
-    // Set up the association between Concrete Colleagues and the Mediator
     airplane1->requestTakeoff();
     airplane2->requestLanding();
-
-    // Output:
-    // Commercial Airplane: Requesting takeoff clearance.
-    // Commercial Airplane: Requesting landing clearance.
 
     delete controlTower;
     delete airplane1;

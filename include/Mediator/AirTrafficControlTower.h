@@ -1,15 +1,10 @@
 #pragma once
-#include "Mediator/AirportControlerTower.h"
-// Concrete Mediator
-class AirportControlTower : public AirTrafficControlTower {
+#include <iostream>
+#include "Collegue/Airplane.h"
+// Mediator Interface
+class AirTrafficControlTower {
 public:
-    void requestTakeoff(Airplane* airplane) override {
-        // Logic for coordinating takeoff
-        airplane->notifyAirTrafficControl("Requesting takeoff clearance.");
-    }
-
-    void requestLanding(Airplane* airplane) override {
-        // Logic for coordinating landing
-        airplane->notifyAirTrafficControl("Requesting landing clearance.");
-    }
+    virtual void requestTakeoff(Airplane* airplane) = 0;
+    virtual void requestLanding(Airplane* airplane) = 0;
+    virtual ~AirTrafficControlTower() = default;
 };
